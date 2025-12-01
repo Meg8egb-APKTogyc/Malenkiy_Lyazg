@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto-Battler Skeleton</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/board.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/effects.css">
+  <link rel="stylesheet" href="./styles/modal.css">
+  <!-- Tombstone for old monolithic stylesheet left in styles.css -->
+  <script type="importmap">
+  {
+    "imports": {
+      "constants": "./src/constants.js",
+      "unit": "./src/unit.js",
+      "board": "./src/board.js",
+      "shop": "./src/shop.js",
+      "ai": "./src/ai.js",
+      "game": "./src/game.js",
+      "main": "./src/main.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <!-- Simplified topbar: Player Score, Opponent Score, Player Elixir, Current Round -->
+    <div class="score">
+      <div class="stat">
+        <span class="icon">🏆</span><span id="playerScore">0</span><span class="sep">:</span><span id="opponentScore">0</span>
+      </div>
+      <div class="stat">
+        <span class="icon">🧪</span><span id="playerElixir">10</span>
+      </div>
+      <div class="round-progress">
+        <div class="rp-label">Раунд <span id="round">1</span></div>
+        <div class="rp-bar"><div id="roundProgressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="unit-info">
+      <div id="unitPanel" class="unit-panel" role="region" aria-label="Информация о юните">
+        <div class="row"><strong>Тип:</strong> <span class="u-type">—</span></div>
+        <div class="row"><strong>Владелец:</strong> <span class="u-owner">—</span></div>
+        <div class="row"><strong>HP:</strong> <span class="u-hp">—</span></div>
+        <div class="row"><strong>Урон:</strong> <span class="u-dmg">—</span></div>
+        <div class="row"><strong>Дистанция:</strong> <span class="u-rng">—</span></div>
+        <div class="row"><strong>Уровень:</strong> <span class="u-lvl">—</span></div>
+        <div class="row"><strong>Усиление:</strong> <span class="u-ability">—</span></div>
+      </div>
+    </aside>
+    <section class="board-panel">
+      <div class="board-container">
+        <div id="board" class="board" aria-label="Игровое поле 10 на 5"></div>
+      </div>
+    </section>
+
+    <aside class="shop-panel">
+      <h2 class="shop-title">Магазин</h2>
+      <div id="shopSlots" class="shop-slots" aria-live="polite"></div>
+      <div class="shop-actions">
+        <button id="refreshBtn" class="btn">Refresh</button>
+        <span class="tokens">Осталось обновлений: <span id="refreshTokens">3</span></span>
+      </div>
+      <div class="prep-actions">
+        <button id="startBattleBtn" class="btn primary">Start Battle</button>
+      </div>
+      <p class="hint">Кликните на юнита в магазине, затем на клетку вашей половины, чтобы разместить.</p>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <!-- keep for logic but will be hidden via CSS -->
+    <span id="statusMsg"></span>
+  </footer>
+
+  <!-- Result overlay -->
+  <div id="resultOverlay" class="result-overlay" aria-live="polite">
+    <div class="card">
+      <div class="title" id="resultTitle">Матч завершён</div>
+      <button id="newGameBtn" class="btn primary">Новая игра</button>
+    </div>
+  </div>
+
+  <!-- Augment selection modal -->
+  <div id="augmentModal" class="augment-modal">
+    <div class="am-card">
+      <div class="am-title">Выберите усиление</div>
+      <div class="am-options">
+        <button class="am-btn" data-key=""></button>
+        <button class="am-btn" data-key=""></button>
+        <button class="am-btn" data-key=""></button>
+      </div>
+      <div class="am-hint">Подсказка: наведите на вариант, чтобы увидеть описание</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import "main";
+  </script>
+</body>
+</html>

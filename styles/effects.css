@@ -1,0 +1,17 @@
+.status-badge {
+  position: absolute;
+  top: -10px; left: -10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 999px;
+  font-size: 10px; padding: 2px 4px; color: #e0e0e0;
+  backdrop-filter: blur(6px);
+}
+.status-badge + .status-badge { left: 16px; } /* slight offset for multiple badges */
+
+.status-taunt    { color: #90caf9; }
+.status-sniper   { color: #81c784; }
+.status-speed    { color: #ffb74d; }
+.status-burn     { color: #ef5350; }
+.status-poison   { color: #66bb6a; }
+.status-antiheal { color: #b0bec5; }
+.status-shield   { color: #64b5f6; }

@@ -1,0 +1,21 @@
+/* styles.css (legacy) - minimized after refactor
+   This file now only holds root variables and a small media query.
+   All previous rules have been migrated to modular files in /styles.
+*/
+
+/* Core variables */
+:root { --grid-rows: 10; --grid-cols: 5; --cell-size: 40px; }
+
+/* Minimal mobile sizing */
+@media (max-width: 900px) {
+  :root { --cell-size: 44px; }
+}
+
+/* Tombstones (migrated): */
+/* removed base/reset/body styles -> moved to styles/base.css */
+/* removed layout/topbar/statusbar -> moved to styles/layout.css */
+/* removed board/cell/unit rules -> moved to styles/board.css */
+/* removed shop styles -> moved to styles/components.css */
+/* removed status badges, health bar, level animations -> moved to styles/effects.css */
+/* removed augment-modal and upgrade-modal styles -> moved to styles/modal.css */
+

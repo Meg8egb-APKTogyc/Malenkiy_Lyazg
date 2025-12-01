@@ -1,0 +1,75 @@
+/* Augment selection modal */
+.augment-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center; z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+.augment-modal.visible { display: flex; }
+.am-card { 
+  background: rgba(30,42,58,0.8); 
+  border-radius: 14px; 
+  padding: 16px; min-width: 260px; 
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45); 
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  color: #e0e0e0;
+}
+.am-title { font-weight: 600; margin-bottom: 8px; color: #fff; }
+.am-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.am-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; backdrop-filter: blur(8px); transition: background 160ms ease, transform 120ms ease; }
+.am-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.am-hint { font-size: 12px; color: #90a4ae; margin-top: 8px; }
+
+/* Simple upgrade modal (alert-style replacement when used) */
+.upgrade-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+.upgrade-modal .modal-content {
+  background: rgba(30,42,58,0.85); border-radius: 14px; padding: 16px; min-width: 240px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e0e0e0;
+}
+.upgrade-modal .ability-btn {
+  padding: 8px 12px; margin-top: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; transition: background 160ms ease, transform 120ms ease;
+}
+.upgrade-modal .ability-btn:hover { opacity: 1; background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+.result-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); z-index: 1000; backdrop-filter: blur(2px); }
+.result-overlay.visible { display: flex; }
+.result-overlay .card { background: rgba(30,42,58,0.85); color: #e0e0e0; border-radius: 14px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12); }
+
+/* Deck selection modal */
+.deck-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center; z-index: 1100;
+  backdrop-filter: blur(2px);
+}
+.deck-modal.visible { display: flex; }
+.deck-card {
+  background: rgba(30,42,58,0.85); border-radius: 14px; padding: 16px; width: 90vw; max-width: 520px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e0e0e0;
+}
+.deck-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.deck-title { font-weight: 600; font-size: 16px; color: #fff; }
+.deck-counter { font-size: 12px; color: #b0bec5; }
+.deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.deck-item {
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px; display: flex; gap: 8px; align-items: center;
+  cursor: pointer; transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+  background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
+}
+.deck-item:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+.deck-item.selected { border-color: #fff; background: rgba(255,255,255,0.12); }
+.deck-item.disabled { opacity: 0.5; pointer-events: none; }
+.deck-icon { font-size: 20px; }
+.deck-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.deck-name { font-weight: 600; font-size: 13px; color: #fff; }
+.deck-desc { font-size: 11px; color: #b0bec5; }
+.deck-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.deck-start-btn { appearance: none; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.08); color: #fff; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.deck-start-btn:disabled { opacity: 0.5; cursor: not-allowed; }

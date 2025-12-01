@@ -1,0 +1,89 @@
+.topbar { 
+  display: flex; 
+  justify-content: space-between; 
+  padding: 12px 16px; 
+  border-bottom: 1px solid rgba(255,255,255,0.08); 
+  color: #e0e0e0;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 12px 12px;
+}
+.topbar .score { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px; }
+.topbar .stat { display: flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; }
+.topbar .stat .icon { font-size: 20px; }
+.statusbar { 
+  display: flex; 
+  justify-content: space-between; 
+  padding: 12px 16px; 
+  border-top: 1px solid rgba(255,255,255,0.08); 
+  border-bottom: none; 
+  color: #cfd8dc;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+}
+.round-progress { display: grid; gap: 4px; }
+.rp-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+#roundProgressFill { height: 100%; width: 0%; background: linear-gradient(90deg,#3a7bd5,#2b5876); transition: width 200ms ease; }
+.layout { 
+  display: grid; 
+  grid-template-columns: 260px 1fr 320px; 
+  gap: 16px; 
+  padding: 16px; 
+}
+
+/* Board container centered */
+.board-container { 
+  display: flex; 
+  justify-content: center; 
+  margin: 10px 0; 
+}
+
+/* Shop panel */
+.shop-panel { 
+  border: 1px solid rgba(255,255,255,0.08); 
+  border-radius: 16px; 
+  padding: 12px; 
+  height: fit-content; 
+  background: rgba(30,42,58,0.6);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
+.shop-title { 
+  margin: 0 0 8px; 
+  font-size: 16px; 
+  color: #fff;
+}
+.shop-actions { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  margin-top: 8px; 
+}
+.tokens { 
+  color: #b0bec5; 
+}
+.prep-actions { 
+  margin-top: 12px; 
+}
+.hint { 
+  font-size: 12px; 
+  color: #90a4ae; 
+  margin-top: 12px; 
+}
+/* Left unit info panel */
+.unit-info {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 12px;
+  height: fit-content;
+  background: rgba(30,42,58,0.6);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 900px) {
+  .layout { 
+    grid-template-columns: 1fr; 
+  }
+  .topbar .score{ grid-template-columns: 1fr; gap:8px; }
+}

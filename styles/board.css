@@ -1,0 +1,137 @@
+.board {
+  display: grid;
+  grid-template-rows: repeat(10, var(--cell-size, 40px));
+  grid-template-columns: repeat(5, var(--cell-size, 40px));
+  gap: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  padding: 8px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+.cell {
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; cursor: pointer;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  /* animation: fadeIn 300ms ease; */
+}
+.cell:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.35); }
+.player-cell { background: rgba(255,255,255,0.03); }
+.ai-cell { background: rgba(255,255,255,0.02); }
+
+/* Unit box with gradients per type */
+.unit {
+  width: calc(var(--cell-size, 40px) - 8px); 
+  height: calc(var(--cell-size, 40px) - 8px); 
+  border-radius: 10px; 
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  position: relative;
+  color: #fff;
+  transition: all 0.3s ease;
+  /* animation: fadeIn 300ms ease; */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.06);
+}
+.unit:hover { transform: translateY(-2px); }
+
+.player-unit { }
+.ai-unit { }
+
+/* Type gradients */
+.unit.WARRIOR { background: linear-gradient(180deg, #1b3b6f, #0d1b2a); }
+.unit.ARCHER  { background: linear-gradient(180deg, #2e7d32, #0b3d1f); }
+.unit.MAGE    { background: linear-gradient(180deg, #6a1b9a, #311b92); }
+.unit.ASSASSIN{ background: linear-gradient(180deg, #4527a0, #2c1654); }
+.unit.HEALER  { background: linear-gradient(180deg, #d81b60, #880e4f); }
+.unit.TANK    { background: linear-gradient(180deg, #c9a227, #7a5e10); }
+
+/* Health bar */
+.unit-health { position: absolute; left: 6px; right: 6px; bottom: 6px; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.08); }
+.unit-health .health-bar { height: 100%; border-radius: 4px; background: #2ecc71; transition: width 150ms ease; }
+
+/* Level badge -> stars */
+.unit-level { 
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: rgba(0,0,0,0.8);
+  color: gold;
+  font-size: 10px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  border: 1px solid #000;
+}
+.unit-level::after { content: attr(data-stars); }
+.unit[data-level="0"] .unit-level { /* ensures star mapping for level 0 */ }
+.unit[data-level="1"] .unit-level { /* level 1 visual remains via data-stars */ }
+.unit[data-level="2"] .unit-level { /* level 2 visual remains via data-stars */ }
+@keyframes levelUp { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.unit-level.upgraded { animation: levelUp 0.5s ease; }
+
+/* Lock badge */
+.lock-badge { position: absolute; bottom: -10px; right: -10px; font-size: 12px; }
+
+/* Ghost unit */
+.ghost-unit { position: absolute; opacity: 0.25; font-size: 14px; }
+
+/* Death FX */
+.death-fx { position: absolute; font-size: 16px; }
+
+/* Target hint */
+.unit-target { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 12px; }
+
+/* Augment/ability labels */
+.unit-augment { position: absolute; top: -12px; right: 50%; transform: translateX(50%); font-size: 12px; color: #e0e0e0; }
+.unit-augment.player { color: #cfd8dc; }
+.unit-augment.ai { color: #90a4ae; }
+.unit-ability { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e0e0e0; }
+
+/* Hit/taking-target highlights */
+.unit.hit { outline: 2px solid rgba(255,255,0,0.4); box-shadow: 0 0 12px rgba(255,255,0,0.35); }
+.unit.target-highlight { box-shadow: 0 0 0 2px rgba(255,0,0,0.3); }
+
+/* Range preview borders (color-coded by unit type) */
+.range-warrior { --range-color: #42a5f5; }
+.range-archer  { --range-color: #66bb6a; }
+.range-mage    { --range-color: #ab47bc; }
+.range-top    { border-top-color: var(--range-color); }
+.range-right  { border-right-color: var(--range-color); }
+.range-bottom { border-bottom-color: var(--range-color); }
+.range-left   { border-left-color: var(--range-color); }
+
+/* Target preview cell */
+.target-preview { outline: 2px dashed rgba(255,255,255,0.3); }
+
+/* FX: Healing particles (simple glow + sparkle) */
+@keyframes healGlow {
+  0% { box-shadow: 0 0 0 rgba(46, 204, 113, 0.0); }
+  50% { box-shadow: 0 0 18px rgba(46, 204, 113, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(46, 204, 113, 0.0); }
+}
+.unit.heal-fx { animation: healGlow 600ms ease; }
+.unit.heal-fx::after {
+  content: ''; position: absolute; inset: -2px;
+  pointer-events: none;
+  background: radial-gradient( circle at 30% 70%, rgba(46,204,113,0.35), transparent 40%),
+              radial-gradient( circle at 70% 30%, rgba(46,204,113,0.25), transparent 45%);
+  filter: blur(6px);
+}
+
+/* FX: Shield aura */
+@keyframes shieldAura {
+  0% { box-shadow: 0 0 0 rgba(100,181,246,0.0), inset 0 0 0 2px rgba(100,181,246,0.15); }
+  50% { box-shadow: 0 0 20px rgba(100,181,246,0.5), inset 0 0 0 2px rgba(100,181,246,0.25); }
+  100% { box-shadow: 0 0 0 rgba(100,181,246,0.0), inset 0 0 0 2px rgba(100,181,246,0.15); }
+}
+.unit.aura-shield { animation: shieldAura 1.2s ease infinite; }
+
+/* Fade-in common */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
